@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ExternalLink, Github, Globe, Wind, Camera, Hospital, GraduationCap, Building2, Monitor, ChefHat, Users, ScanFace, Plane, Bot, Eye } from "lucide-react"
+import { ExternalLink, Github, Globe, Wind, Camera, Hospital, GraduationCap, Building2, Monitor, ChefHat, Users, ScanFace, Plane, Bot, Eye, RefreshCw, Wallet } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import ProjectModal, { type ProjectData } from "@/components/project-modal"
@@ -9,6 +9,17 @@ import ProjectModal, { type ProjectData } from "@/components/project-modal"
 const projects: ProjectData[] = [
   {
     id: 1,
+    title: "ReVersion AI - Migrate Version",
+    date: "08 Aug, 2026 - Present",
+    description:
+      "AI-powered software version migration platform using multi-agent orchestration, Docker, Azure live terminals, and GitHub Actions matrix testing to modernize legacy codebases.",
+    tags: ["AI Agents", "Camber", "Docker", "Azure", "Clerk", "GitHub Actions", "Sentry", "MongoDB"],
+    github: "https://github.com/ShwetIsHere/migration-guard",
+    icon: RefreshCw,
+    hasDetails: true,
+  },
+  {
+    id: 2,
     title: "Future-Face",
     date: "03 Aug, 2026 - 31 Oct, 2026",
     description:
@@ -20,7 +31,7 @@ const projects: ProjectData[] = [
     hasDetails: true,
   },
   {
-    id: 2,
+    id: 3,
     title: "Triply - Multi Agent Trip Planner",
     date: "20 Aug, 2026 - 24 Aug, 2026",
     description:
@@ -32,7 +43,7 @@ const projects: ProjectData[] = [
     hasDetails: true,
   },
   {
-    id: 3,
+    id: 4,
     title: "Agentic Project Manager",
     date: "02 Aug, 2026 - 30 Oct, 2026",
     description:
@@ -43,7 +54,7 @@ const projects: ProjectData[] = [
     hasDetails: true,
   },
   {
-    id: 4,
+    id: 5,
     title: "QAir - Asthma Tracker",
     date: "12 Jul, 2025 - 21 May, 2026",
     description:
@@ -54,7 +65,7 @@ const projects: ProjectData[] = [
     hasDetails: true,
   },
   {
-    id: 5,
+    id: 6,
     title: "Campus AI Surveillance",
     date: "04 Mar, 2026 - 17 May, 2026",
     description:
@@ -65,7 +76,29 @@ const projects: ProjectData[] = [
     hasDetails: true,
   },
   {
-    id: 6,
+    id: 7,
+    title: "CommUnity - Social App",
+    date: "02 Jun, 2025 - 05 Jul, 2025",
+    description:
+      "Social media mobile app where users can share memories, reels, images, and posts with public likes and comments alongside live chatting.",
+    tags: ["React Native", "Supabase", "API"],
+    github: "https://github.com/ShwetIsHere/CommUnity-MobileApp-ReactNative",
+    icon: Users,
+    hasDetails: true,
+  },
+  {
+    id: 8,
+    title: "Personal Finance Manager",
+    date: "01 Jan, 2025 - 03 Mar, 2025",
+    description:
+      "Desktop application to manage personal and academic expenses, vehicle information and fuel entries, game collections, and accounts with detailed analysis.",
+    tags: ["ElectronJS", "Node.js", "MySQL", "Desktop App"],
+    github: "https://github.com/ShwetIsHere/Personal-Expenses",
+    icon: Wallet,
+    hasDetails: true,
+  },
+  {
+    id: 9,
     title: "SnakIt - Recipe App",
     description:
       "Mobile app with recipe suggestions based on available ingredients, community features, and a grocery store.",
@@ -74,16 +107,7 @@ const projects: ProjectData[] = [
     icon: ChefHat,
   },
   {
-    id: 7,
-    title: "CommUnity - Social App",
-    description:
-      "Community platform for sharing memories, reels, real-time chat, and personal dashboards with followers.",
-    tags: ["React Native", "Supabase", "API"],
-    github: "https://github.com/ShwetIsHere/CommUnity-MobileApp-ReactNative",
-    icon: Users,
-  },
-  {
-    id: 8,
+    id: 10,
     title: "Clinic Management System",
     description: "Comprehensive web application for clinic administration with patient, doctor, and staff management.",
     tags: ["Java Servlet", "JSP", "MySQL", "Modern UI"],
@@ -91,7 +115,7 @@ const projects: ProjectData[] = [
     icon: Hospital,
   },
   {
-    id: 9,
+    id: 11,
     title: "University Management System",
     description:
       "Student and teacher management system with leave requests, result portal, and fee payment functionality.",
@@ -100,7 +124,7 @@ const projects: ProjectData[] = [
     icon: GraduationCap,
   },
   {
-    id: 10,
+    id: 12,
     title: "Bank Management System",
     description:
       "Banking application with account creation, deposits, withdrawals, and transaction management features.",
@@ -109,7 +133,7 @@ const projects: ProjectData[] = [
     icon: Building2,
   },
   {
-    id: 11,
+    id: 13,
     title: "Screen Share Application",
     description:
       "P2P screen sharing and real-time chat application using socket programming and wireless connectivity.",

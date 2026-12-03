@@ -53,6 +53,20 @@ import {
   Radio,
   Camera,
   Eye,
+  RefreshCw,
+  Wallet,
+  Terminal,
+  Container,
+  Lock,
+  CreditCard,
+  Heart,
+  MessageCircle,
+  Film,
+  Image as ImageIcon,
+  Car,
+  Fuel,
+  Gamepad2,
+  BookOpen,
   type LucideIcon,
 } from "lucide-react"
 
@@ -77,19 +91,18 @@ interface ProjectModalProps {
 export default function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
   if (!project) return null
 
-  const isFutureFace = project.title === "Future-Face" || project.id === 1
-  const isTriply = project.title.toLowerCase().includes("triply") || project.id === 2
+  const isReVersion = project.title.toLowerCase().includes("reversion")
+  const isFutureFace = project.title === "Future-Face"
+  const isTriply = project.title.toLowerCase().includes("triply")
   const isPM =
     project.title.toLowerCase().includes("project manager") ||
-    project.title.toLowerCase().includes("project-management") ||
-    project.id === 3
-  const isQAir =
-    project.title.toLowerCase().includes("qair") ||
-    project.id === 4
+    project.title.toLowerCase().includes("project-management")
+  const isQAir = project.title.toLowerCase().includes("qair")
   const isCampus =
     project.title.toLowerCase().includes("campus") ||
-    project.title.toLowerCase().includes("surveillance") ||
-    project.id === 5
+    project.title.toLowerCase().includes("surveillance")
+  const isCommUnity = project.title.toLowerCase().includes("community")
+  const isExpenses = project.title.toLowerCase().includes("personal finance")
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -1808,9 +1821,459 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
           )}
 
           {/* ===================================================================== */}
-          {/* 6. FALLBACK FOR OTHER PROJECTS                                        */}
+          {/* 6. REVERSION AI - MIGRATE VERSION CASE STUDY                          */}
           {/* ===================================================================== */}
-          {!isFutureFace && !isTriply && !isPM && !isQAir && !isCampus && (
+          {isReVersion && (
+            <>
+              {/* 1. Hero Banner: ReVersion AI.png */}
+              <div className="space-y-3">
+                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-md">
+                  <img
+                    src="/projects/reversion/ReVersion AI.png"
+                    alt="ReVersion AI - AI-Powered Software Modernization & Version Migration"
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground text-center italic">
+                  ReVersion AI: AI-powered software modernization workspace featuring multi-agent orchestration, live cloud terminals, and automated version-matrix testing.
+                </p>
+              </div>
+
+              {/* 2. Why This Project? */}
+              <section className="space-y-4 rounded-xl p-5 sm:p-6 bg-card border border-border/80">
+                <div className="flex items-center gap-2.5 text-primary">
+                  <BrainCircuit className="w-6 h-6" />
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                    Why ReVersion AI?
+                  </h3>
+                </div>
+                <div className="text-base sm:text-lg font-semibold text-foreground/90">
+                  Safely Modernizing Legacy Software Across Runtime & Framework Versions
+                </div>
+                <div className="space-y-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
+                  <p className="p-3.5 rounded-lg bg-primary/5 border-l-4 border-primary text-foreground/90 font-medium">
+                    "Countless companies still rely on legacy software versions—outdated Node.js, Java, or container setups—because manual upgrades risk breaking production dependencies, APIs, and build pipelines."
+                  </p>
+                  <p>
+                    <strong className="text-foreground">ReVersion AI</strong> is built to help organizations and engineering teams seamlessly migrate legacy codebases onto modern, supported software versions—such as upgrading Node.js (e.g., 16 &rarr; 22) or Java (e.g., 8 &rarr; 21) and container configurations—with confidence and automated verification.
+                  </p>
+                </div>
+              </section>
+
+              {/* 3. End-to-End Migration Workflow */}
+              <section className="space-y-6 rounded-xl p-5 sm:p-6 bg-card border border-border">
+                <div className="flex items-center gap-2.5 text-primary">
+                  <RefreshCw className="w-6 h-6" />
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                    End-to-End Migration Workflow
+                  </h3>
+                </div>
+
+                <div className="space-y-3 text-xs sm:text-sm">
+                  <div className="p-4 rounded-xl bg-background border border-border flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">1</span>
+                    <div>
+                      <div className="font-semibold text-foreground text-sm">Authentication & Organization Access (Clerk)</div>
+                      <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        Users sign in securely through Clerk with full user management and organization-level account isolation before accessing migration workspaces.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">2</span>
+                    <div>
+                      <div className="font-semibold text-foreground text-sm">Repository Import & Live Cloud Terminals (GitHub + Microsoft Azure)</div>
+                      <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        Target repositories are imported from GitHub and cloned onto Microsoft Azure cloud infrastructure equipped with live interactive terminals for real-time inspection and execution.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">3</span>
+                    <div>
+                      <div className="font-semibold text-foreground text-sm">Multi-Agent Orchestration & Docker Migration Engine (Camber + MCP)</div>
+                      <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        Specialized AI agents orchestrated through Camber with MCP integration work collaboratively inside isolated Docker migration containers—analyzing codebase scope, resolving incompatible dependencies, and applying version upgrades.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">4</span>
+                    <div>
+                      <div className="font-semibold text-foreground text-sm">Real-Time Error Monitoring & Observability (Sentry, New Relic & Datadog)</div>
+                      <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        Sentry captures runtime and build exceptions during migration, while New Relic and Datadog provide continuous APM, container monitoring, server metrics, and centralized observability.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0">5</span>
+                    <div>
+                      <div className="font-semibold text-foreground text-sm">Automated Version-Matrix Testing (GitHub Actions)</div>
+                      <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        Post-migration, GitHub Actions executes a multi-version testing matrix (e.g., running the same application across Node.js 16, 18, 20, and 22) to verify backward and target compatibility automatically.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 4. Platform Ecosystem & Tech Stack */}
+              <section className="space-y-5 rounded-xl p-5 sm:p-6 bg-card border border-border">
+                <div className="flex items-center gap-2.5 text-primary">
+                  <Server className="w-6 h-6" />
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                    Platform Architecture & Ecosystem
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Container size={16} className="text-primary" />
+                      Docker (Core Migration Engine)
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Provides reproducible, isolated runtime environments for executing deterministic dependency upgrades and version migrations safely.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Bot size={16} className="text-primary" />
+                      Camber (Multi-Agent & MCP)
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Powers collaborative AI migration agents, Model Context Protocol (MCP) tool integration, and cloud CPU/GPU compute orchestration.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <GitBranch size={16} className="text-primary" />
+                      GitHub, Codespaces, Copilot & Actions
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Handles source control, cloud development environments, AI coding assistance, and automated CI/CD version-matrix testing across Node.js and Java releases.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Terminal size={16} className="text-primary" />
+                      Microsoft Azure
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Hosts cloned repositories and powers live interactive cloud terminals for real-time migration execution and debugging.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Lock size={16} className="text-primary" />
+                      Clerk Authentication
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Manages authentication, user profiles, and multi-tenant organization accounts across engineering teams.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Database size={16} className="text-primary" />
+                      MongoDB Atlas
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Flexible NoSQL persistence for storing migration state, dependency graphs, agent logs, and database experimentation.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Activity size={16} className="text-primary" />
+                      Sentry, New Relic & Datadog
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Full-stack observability combining Sentry error tracking, New Relic APM, and Datadog infrastructure, container, and server metrics.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <CreditCard size={16} className="text-primary" />
+                      Stripe Billing
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Integrated payment processing and subscription tier management for team and enterprise migration plans.
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* ===================================================================== */}
+          {/* 7. COMMUNITY - SOCIAL APP CASE STUDY                                  */}
+          {/* ===================================================================== */}
+          {isCommUnity && (
+            <>
+              {/* 1. Hero Banner: community.png */}
+              <div className="space-y-3">
+                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-md">
+                  <img
+                    src="/projects/community/community.png"
+                    alt="CommUnity Social Media Mobile App Banner"
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground text-center italic">
+                  CommUnity: A social space for every community—featuring public feeds, short-form reels, and real-time live chatting.
+                </p>
+              </div>
+
+              {/* 2. About the Project */}
+              <section className="space-y-4 rounded-xl p-5 sm:p-6 bg-card border border-border/80">
+                <div className="flex items-center gap-2.5 text-primary">
+                  <Users className="w-6 h-6" />
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                    About CommUnity
+                  </h3>
+                </div>
+                <div className="text-base sm:text-lg font-semibold text-foreground/90">
+                  Interactive Mobile Social Platform Built with React Native & Supabase
+                </div>
+                <div className="space-y-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
+                  <p>
+                    <strong className="text-foreground">CommUnity</strong> is a full-featured mobile social media application built so anyone can share their memories on the internet, connect with communities, and interact seamlessly in real time.
+                  </p>
+                  <p>
+                    Users can publish images and posts to a public feed where anyone can like and comment, explore vertical short-form reels, engage in instant live chatting, and manage personal dashboards with follower tracking.
+                  </p>
+                </div>
+
+                {/* Key Features Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 text-xs sm:text-sm">
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <ImageIcon size={16} className="text-primary" />
+                      Memory & Image Sharing
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Upload photos and share life moments as public posts visible across the community feed.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <Film size={16} className="text-primary" />
+                      Short-Form Reels
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Watch and discover engaging vertical video reels with smooth playback and interactive engagement.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <MessageCircle size={16} className="text-primary" />
+                      Real-Time Live Chatting
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Instant one-to-one messaging powered by Supabase Realtime subscriptions for zero-delay conversations.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <Heart size={16} className="text-primary" />
+                      Public Likes, Comments & Dashboards
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Anyone can like and comment on public posts, follow creators, and view activity on personal dashboards.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* 3. Mobile Layout Video Demo (CommUnity.mp4) */}
+              <section className="space-y-5 rounded-xl p-5 sm:p-6 bg-card border border-border">
+                <div className="flex items-center gap-2 text-primary font-bold text-lg">
+                  <Video size={20} />
+                  Mobile Application Demonstration
+                </div>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Watch the CommUnity React Native app in action—browsing public posts, watching reels, liking and commenting, and chatting live:
+                </p>
+
+                {/* Sleek Smartphone Mockup Frame (same mobile layout used in QAir) */}
+                <div className="py-4 flex justify-center">
+                  <div className="w-full max-w-[310px] sm:max-w-[340px] rounded-[44px] p-3.5 bg-neutral-900 border-4 border-neutral-700/80 shadow-2xl relative">
+                    {/* Phone Top Speaker & Camera Bezel Notch */}
+                    <div className="w-24 h-4 bg-neutral-800 rounded-full mx-auto mb-2 flex items-center justify-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-neutral-950"></div>
+                      <div className="w-8 h-1 rounded-full bg-neutral-700"></div>
+                    </div>
+
+                    {/* Video Player in 9:16 vertical ratio */}
+                    <div className="relative aspect-[9/16] w-full rounded-[28px] overflow-hidden bg-black shadow-inner">
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      >
+                        <source src="/projects/community/CommUnity.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+
+                    {/* Phone Bottom Home Bar Indicator */}
+                    <div className="w-24 h-1 bg-neutral-600 rounded-full mx-auto mt-2.5"></div>
+                  </div>
+                </div>
+
+                <p className="text-xs text-muted-foreground text-center italic">
+                  Recorded from the live React Native mobile application.
+                </p>
+              </section>
+            </>
+          )}
+
+          {/* ===================================================================== */}
+          {/* 8. PERSONAL FINANCE MANAGER CASE STUDY                                */}
+          {/* ===================================================================== */}
+          {isExpenses && (
+            <>
+              {/* 1. Hero Banner: expenses.png */}
+              <div className="space-y-3">
+                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-md">
+                  <img
+                    src="/projects/expanses/expenses.png"
+                    alt="Personal Finance Manager Desktop Dashboard"
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground text-center italic">
+                  Personal Finance Manager: Desktop analytics dashboard built with ElectronJS, Node.js, and MySQL.
+                </p>
+              </div>
+
+              {/* 2. About the Project */}
+              <section className="space-y-4 rounded-xl p-5 sm:p-6 bg-card border border-border/80">
+                <div className="flex items-center gap-2.5 text-primary">
+                  <Wallet className="w-6 h-6" />
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+                    About Personal Finance Manager
+                  </h3>
+                </div>
+                <div className="text-base sm:text-lg font-semibold text-foreground/90">
+                  All-in-One Desktop Financial & Lifestyle Ledger with Analytics
+                </div>
+                <div className="space-y-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
+                  <p>
+                    <strong className="text-foreground">Personal Finance Manager</strong> is a cross-platform desktop application engineered with <strong className="text-foreground">ElectronJS</strong>, <strong className="text-foreground">Node.js</strong>, and <strong className="text-foreground">MySQL</strong> to centralize personal financial records and everyday tracking in one unified interface.
+                  </p>
+                  <p>
+                    Beyond standard income and expense logs, it provides dedicated modules for managing academic expenses, vehicle details and fuel entries, game collections, and multiple financial accounts—complete with structured visual analysis.
+                  </p>
+                </div>
+
+                {/* Feature Modules */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2 text-xs sm:text-sm">
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <DollarSign size={16} className="text-primary" />
+                      Other & Daily Expenses
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Categorize everyday spending, track recurring bills, and monitor monthly cashflow trends.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <BookOpen size={16} className="text-primary" />
+                      Academic Expenses
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Dedicated ledger for tuition, books, lab fees, and semester-wise educational costs.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <Car size={16} className="text-primary" />
+                      Vehicle & Fuel Entries
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Log vehicle details, service records, and fuel refills to analyze mileage and running costs.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <Gamepad2 size={16} className="text-primary" />
+                      Games Collections
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Organize owned games, library metadata, and entertainment spending in one place.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <Database size={16} className="text-primary" />
+                      Accounts & MySQL Storage
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Manage balances across accounts backed by reliable relational MySQL queries.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-background border border-border space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-foreground">
+                      <BarChart3 size={16} className="text-primary" />
+                      Proper Financial Analysis
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Interactive charts and category breakdowns for clear savings, income, and expense insights.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* 3. Desktop Demo Video (expenses.mp4) */}
+              <section className="space-y-4 rounded-xl p-5 sm:p-6 bg-card border border-border">
+                <div className="flex items-center gap-2 text-primary font-bold text-lg">
+                  <Video size={20} />
+                  Application Demonstration (Video Demo)
+                </div>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Watch Personal Finance Manager in action across expense categories, vehicle & fuel logs, academic records, and analytics:
+                </p>
+                <div className="overflow-hidden rounded-xl border border-border bg-black shadow-lg">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-auto max-h-[500px] mx-auto"
+                  >
+                    <source src="/projects/expanses/expenses.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* ===================================================================== */}
+          {/* 9. FALLBACK FOR OTHER PROJECTS                                        */}
+          {/* ===================================================================== */}
+          {!isFutureFace && !isTriply && !isPM && !isQAir && !isCampus && !isReVersion && !isCommUnity && !isExpenses && (
             <div className="py-8 space-y-6">
               <div className="p-4 rounded-xl bg-card border border-border space-y-3">
                 <h4 className="text-lg font-bold text-foreground">Project Overview</h4>
