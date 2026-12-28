@@ -7,5 +7,6 @@
   },
   "files.watcherExclude": {
     "**/out/**": true
-  }
+  },
+  "google.datacloud.executeCellToolForNotebookMCP": true
 }
