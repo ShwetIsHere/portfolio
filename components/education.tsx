@@ -37,7 +37,7 @@ export default function Education() {
       year: "2023 - 2027 (Expected)",
       degree: "B.Tech in Computer Science & Engineering",
       institution: "Navrachana University, Vadodara",
-      score: "CGPA: 7.94",
+      score: "CGPA: 8.03",
       logo: "/education/nuv.png",
       description:
         "Mastering core computing foundations, full-stack engineering, and specializing in AI/ML, autonomous multi-agent systems, and computer vision models.",
